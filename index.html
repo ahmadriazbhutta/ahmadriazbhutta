@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mohammad Ahmad Riaz — Flutter Developer, Mobile Application Architect & Full-Stack Engineer from Faisalabad, Pakistan. 5+ years building cinematic digital experiences." />
+  <meta name="theme-color" content="#030509" />
+  <title>MAR — Mohammad Ahmad Riaz · Flutter Architect</title>
+
+  <!-- Preload critical fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║        CINEMATIC LOADER      ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pre-bg-grid"></div>
+    <div class="pre-inner">
+      <div class="pre-logo-wrap">
+        <svg class="pre-logo-svg" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="36" font-family="Syne,sans-serif" font-weight="800" font-size="36" fill="url(#lg1)">MAB</text>
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="120" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="pre-scan-line"></div>
+      </div>
+      <div class="pre-progress">
+        <div class="pre-progress-track">
+          <div class="pre-progress-fill" id="preProgressFill"></div>
+        </div>
+        <span class="pre-pct" id="prePercent">0%</span>
+      </div>
+      <p class="pre-status" id="preStatus">INITIALIZING SYSTEMS…</p>
+    </div>
+    <!-- Corner decorations -->
+    <div class="pre-corner pre-corner--tl"></div>
+    <div class="pre-corner pre-corner--tr"></div>
+    <div class="pre-corner pre-corner--bl"></div>
+    <div class="pre-corner pre-corner--br"></div>
+  </div>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║       CUSTOM CURSOR          ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true">
+    <div class="cursor-ring-inner"></div>
+  </div>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║          NAVBAR              ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="Home">
+      <span class="nav-logo-text">M</span><span class="nav-logo-accent">A</span><span class="nav-logo-text">R</span>
+      <div class="nav-logo-glow"></div>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#about" class="nav-link" data-label="About">About</a></li>
+      <li><a href="#skills" class="nav-link" data-label="Skills">Skills</a></li>
+      <li><a href="#experience" class="nav-link" data-label="Experience">Experience</a></li>
+      <li><a href="#projects" class="nav-link" data-label="Projects">Projects</a></li>
+      <li><a href="#education" class="nav-link" data-label="Education">Education</a></li>
+      <li><a href="#contact" class="nav-link" data-label="Contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="#contact" class="btn-hire magnetic-btn" data-magnetic>
+        <span class="btn-hire-text">Open to Work</span>
+        <span class="btn-hire-dot"></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <div class="ham-lines">
+          <span></span><span></span><span></span>
+        </div>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <span class="drawer-logo">MAR</span>
+        <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="#about" class="drawer-link">About</a></li>
+        <li><a href="#skills" class="drawer-link">Skills</a></li>
+        <li><a href="#experience" class="drawer-link">Experience</a></li>
+        <li><a href="#projects" class="drawer-link">Projects</a></li>
+        <li><a href="#education" class="drawer-link">Education</a></li>
+        <li><a href="#contact" class="drawer-link">Contact</a></li>
+      </ul>
+      <div class="drawer-footer">
+        <p>Available for projects</p>
+        <span class="drawer-avail-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║      HERO — CINEMATIC        ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="hero">
+    <!-- Three.js WebGL 3D Background -->
+    <div id="three-hero" aria-hidden="true"></div>
+
+    <!-- Layered atmosphere -->
+    <div class="hero-atmosphere" aria-hidden="true">
+      <div class="atm-orb atm-orb--1"></div>
+      <div class="atm-orb atm-orb--2"></div>
+      <div class="atm-orb atm-orb--3"></div>
+      <div class="hero-grid-overlay"></div>
+      <div class="hero-vignette"></div>
+      <!-- Floating geometric accent shapes -->
+      <div class="hero-geo geo-1"></div>
+      <div class="hero-geo geo-2"></div>
+      <div class="hero-geo geo-3"></div>
+    </div>
+
+    <div class="hero-inner">
+      <!-- LEFT — text content -->
+      <div class="hero-content" id="heroContent">
+
+        <div class="hero-eyebrow" id="heroEyebrow">
+          <div class="eyebrow-dot"></div>
+          <span class="eyebrow-tag">AVAILABLE FOR HIRE</span>
+          <div class="eyebrow-line"></div>
+        </div>
+
+        <h1 class="hero-name" id="heroName">
+          <span class="name-line name-line--first">Mohammad</span>
+          <span class="name-line name-line--second">Ahmad <em class="name-accent">Bhutta</em></span>
+        </h1>
+
+        <div class="hero-role" id="heroRole">
+          <span class="role-slash">/</span>
+          <span id="typed-role" aria-live="polite"></span>
+          <span class="cursor-blink" aria-hidden="true">_</span>
+        </div>
+
+        <p class="hero-desc" id="heroDesc">
+          Crafting high-performance mobile applications &amp; intelligent digital systems.
+          Based in Faisalabad, Pakistan — building for the world.
+        </p>
+
+        <div class="hero-actions" id="heroActions">
+          <a href="#projects" class="btn-primary magnetic-btn" data-magnetic>
+            <span>View My Work</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="btn-ghost magnetic-btn" data-magnetic>
+            <span>Let's Talk</span>
+          </a>
+        </div>
+
+        <div class="hero-stats" id="heroStats">
+          <div class="hstat">
+            <div class="hstat-num" data-count="5">0</div>
+            <div class="hstat-suffix">+</div>
+            <div class="hstat-label">Years Exp.</div>
+          </div>
+          <div class="hstat-sep"></div>
+          <div class="hstat">
+            <div class="hstat-num" data-count="70">0</div>
+            <div class="hstat-suffix">+</div>
+            <div class="hstat-label">Projects</div>
+          </div>
+          <div class="hstat-sep"></div>
+          <div class="hstat">
+            <div class="hstat-num" data-count="6">0</div>
+            <div class="hstat-suffix"></div>
+            <div class="hstat-label">Tech Stacks</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT — 3D Profile Visual -->
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <div class="hv-card" id="hvCard">
+          <!-- Orbiting rings -->
+          <div class="hv-ring hv-ring--1"></div>
+          <div class="hv-ring hv-ring--2"></div>
+          <div class="hv-ring hv-ring--3"></div>
+
+          <!-- Central avatar -->
+          <div class="hv-avatar">
+            <div class="hv-avatar-glow"></div>
+            <div class="hv-avatar-core">
+              <span class="hv-initials">MAR</span>
+            </div>
+          </div>
+
+          <!-- Floating skill badges -->
+          <div class="hv-badge hv-badge--flutter">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M14 2L3 13l4 4L22 2H14z" fill="#54c5f8"/><path d="M7 17l4-4 4 4-4 4-4-4z" fill="#29b6f6"/></svg>
+            Flutter
+          </div>
+          <div class="hv-badge hv-badge--dart">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00b4d8"/></svg>
+            Dart
+          </div>
+          <div class="hv-badge hv-badge--mobile">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="3"/></svg>
+            Mobile Dev
+          </div>
+          <div class="hv-badge hv-badge--odoo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            Shopify
+          </div>
+          <div class="hv-badge hv-badge--odoo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            Wordpress
+          </div>
+          <div class="hv-badge hv-badge--odoo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            Meta Ads
+          </div>
+
+          <!-- Live status pulse -->
+          <div class="hv-status">
+            <div class="hv-status-dot"></div>
+            <span>Open to Work</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" id="scrollIndicator" aria-label="Scroll down">
+      <div class="si-wheel">
+        <div class="si-wheel-inner"></div>
+      </div>
+      <span class="si-label">SCROLL</span>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║          ABOUT               ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="about" class="section">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="sey-num">01</span>
+          <span class="sey-slash">//</span>
+          <span class="sey-text">ABOUT ME</span>
+        </div>
+        <h2 class="section-title">
+          Turning ideas into<br/><em class="gradient-text">elegant digital products</em>
+        </h2>
+      </div>
+
+      <div class="about-grid">
+        <!-- Copy column -->
+        <div class="about-copy js-reveal">
+          <p class="about-lead">
+            I'm a Flutter &amp; Mobile Application Developer with <strong>5+ years</strong> of hands-on experience building cross-platform apps, web solutions, and enterprise integrations.
+          </p>
+          <p class="about-body">
+            Currently serving as <em>Assistant Manager &amp; Lead Mobile Developer</em> at Cybex School of IT Professionals in Faisalabad — where I architect systems, mentor teams, and ship production-grade mobile experiences daily.
+          </p>
+          <p class="about-body">
+            My journey spans WordPress development, frontend engineering, Odoo ERP implementation, and full-stack mobile development — giving me a rare breadth of perspective when designing solutions from zero to production.
+          </p>
+
+          <div class="about-stack-pills">
+            <span class="pill">Flutter</span>
+            <span class="pill">Dart</span>
+            <span class="pill">WordPress</span>
+            <span class="pill">Odoo ERP</span>
+            <span class="pill">Frontend Dev</span>
+            <span class="pill">Firebase</span>
+            <span class="pill">REST APIs</span>
+            <span class="pill">Mobile UX</span>
+          </div>
+
+          <div class="about-social-row">
+            <a href="mailto:ahmadriazbhutta@gmail.com" class="social-chip" aria-label="Email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Email
+            </a>
+            <a href="https://www.linkedin.com/in/mohammadahmad-riaz-83b3b5233" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+            <a href="tel:+923061056867" class="social-chip" aria-label="Phone">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77A16 16 0 0 0 15.23 16.09l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call
+            </a>
+          </div>
+        </div>
+
+        <!-- Cards column -->
+        <div class="about-cards js-reveal" style="--delay:.15s">
+          <div class="acard acard--highlight">
+            <div class="acard-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+            </div>
+            <div class="acard-body">
+              <h3>Mobile First</h3>
+              <p>Cross-platform Flutter apps that feel native on every device, every OS.</p>
+            </div>
+            <div class="acard-glow"></div>
+          </div>
+          <div class="acard">
+            <div class="acard-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div class="acard-body">
+              <h3>Full Stack View</h3>
+              <p>From ERP systems to marketing sites — I architect the whole picture.</p>
+            </div>
+          </div>
+          <div class="acard">
+            <div class="acard-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="acard-body">
+              <h3>Performance Driven</h3>
+              <p>Optimized code, silky animations, sub-second load times. Always.</p>
+            </div>
+          </div>
+          <div class="acard">
+            <div class="acard-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="acard-body">
+              <h3>Team Leader</h3>
+              <p>Managing &amp; mentoring developers as Assistant Manager at Cybex.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║          SKILLS              ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="skills" class="section section-alt">
+    <div class="section-nebula" aria-hidden="true"></div>
+    <div class="container">
+
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="sey-num">02</span>
+          <span class="sey-slash">//</span>
+          <span class="sey-text">SKILLS & EXPERTISE</span>
+        </div>
+        <h2 class="section-title">My Technical <em class="gradient-text">Arsenal</em></h2>
+      </div>
+
+      <!-- Hexagonal skill orbit layout -->
+      <div class="skills-orbit js-reveal">
+        <div class="skills-categories">
+
+          <div class="skill-cat js-reveal" style="--delay:.05s">
+            <div class="sc-head">
+              <div class="sc-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="3"/></svg>
+              </div>
+              <span>Mobile Dev</span>
+            </div>
+            <div class="sc-bars">
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Flutter / Dart</span><span class="scb-pct">92%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:92%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Mobile UI/UX</span><span class="scb-pct">85%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:85%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>State Management</span><span class="scb-pct">80%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:80%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>REST API Integration</span><span class="scb-pct">88%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:88%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-cat js-reveal" style="--delay:.1s">
+            <div class="sc-head">
+              <div class="sc-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <span>Web Development</span>
+            </div>
+            <div class="sc-bars">
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Shopify</span><span class="scb-pct">90%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:90%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>HTML / CSS / JS</span><span class="scb-pct">85%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:95%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Professional sites</span><span class="scb-pct">78%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:78%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Responsive Design</span><span class="scb-pct">88%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:88%"></div></div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="skill-cat js-reveal" style="--delay:.1s">
+            <div class="sc-head">
+              <div class="sc-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <span>Web Development</span>
+            </div>
+            <div class="sc-bars">
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>WordPress</span><span class="scb-pct">90%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:90%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>HTML / CSS / JS</span><span class="scb-pct">85%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:85%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Frontend Architecture</span><span class="scb-pct">78%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:78%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Responsive Design</span><span class="scb-pct">88%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:88%"></div></div>
+              </div>
+            </div>
+          </div> -->
+          <div class="skill-cat js-reveal" style="--delay:.1s">
+            <div class="sc-head">
+              <div class="sc-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <span>Web Development</span>
+            </div>
+            <div class="sc-bars">
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>WordPress</span><span class="scb-pct">90%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:90%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>HTML / CSS / JS</span><span class="scb-pct">85%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:85%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Frontend Architecture</span><span class="scb-pct">78%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:78%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Responsive Design</span><span class="scb-pct">88%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:88%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-cat js-reveal" style="--delay:.15s">
+            <div class="sc-head">
+              <div class="sc-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
+              </div>
+              <span>ERP & Backend</span>
+            </div>
+            <div class="sc-bars">
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Odoo ERP (Technical)</span><span class="scb-pct">82%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:82%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Python (Odoo)</span><span class="scb-pct">72%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:72%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Database Design</span><span class="scb-pct">70%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:70%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>API Development</span><span class="scb-pct">75%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:75%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-cat js-reveal" style="--delay:.2s">
+            <div class="sc-head">
+              <div class="sc-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <span>Tools & Platforms</span>
+            </div>
+            <div class="sc-bars">
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Git / GitHub</span><span class="scb-pct">88%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:88%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Firebase</span><span class="scb-pct">80%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:80%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Figma / Wireframing</span><span class="scb-pct">70%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:70%"></div></div>
+              </div>
+              <div class="sc-bar-item">
+                <div class="scb-label"><span>Social Media Strategy</span><span class="scb-pct">75%</span></div>
+                <div class="scb-track"><div class="scb-fill" style="--w:75%"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tech badge cloud -->
+      <div class="tech-cloud js-reveal" style="--delay:.3s">
+        <div class="tc-label">TECH STACK</div>
+        <div class="tc-badges">
+          <span class="tc-badge tc-badge--primary">Flutter</span>
+          <span class="tc-badge tc-badge--primary">Dart</span>
+          <span class="tc-badge">WordPress</span>
+          <span class="tc-badge">Odoo</span>
+          <span class="tc-badge">Python</span>
+          <span class="tc-badge">HTML5</span>
+          <span class="tc-badge">CSS3</span>
+          <span class="tc-badge">JavaScript</span>
+          <span class="tc-badge">Firebase</span>
+          <span class="tc-badge">REST APIs</span>
+          <span class="tc-badge">Git</span>
+          <span class="tc-badge">Figma</span>
+          <span class="tc-badge">PostgreSQL</span>
+          <span class="tc-badge">WooCommerce</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║        EXPERIENCE            ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="experience" class="section">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="sey-num">03</span>
+          <span class="sey-slash">//</span>
+          <span class="sey-text">EXPERIENCE</span>
+        </div>
+        <h2 class="section-title">Professional <em class="gradient-text">Journey</em></h2>
+      </div>
+
+      <div class="timeline-wrapper">
+        <div class="timeline-spine" aria-hidden="true"></div>
+
+        <div class="tl-item js-reveal" style="--delay:.05s">
+          <div class="tl-node">
+            <div class="tl-node-ring"></div>
+            <div class="tl-node-core"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-card-inner">
+              <div class="tlc-meta">
+                <span class="tlc-period">May 2026 — Present</span>
+                <span class="tlc-badge tlc-badge--current">● CURRENT</span>
+              </div>
+              <h3 class="tlc-role">Social Media Coordinator</h3>
+              <h4 class="tlc-org">IEEE Young Professionals · Lahore Section</h4>
+              <p class="tlc-desc">Driving digital presence and community engagement for IEEE's Young Professionals chapter. Managing content strategy, brand communication, and member outreach across social platforms.</p>
+              <div class="tlc-tags">
+                <span>Social Media</span><span>Community</span><span>Content Strategy</span>
+              </div>
+            </div>
+            <div class="tl-card-glow"></div>
+          </div>
+        </div>
+
+        <div class="tl-item js-reveal" style="--delay:.1s">
+          <div class="tl-node">
+            <div class="tl-node-ring"></div>
+            <div class="tl-node-core"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-card-inner">
+              <div class="tlc-meta">
+                <span class="tlc-period">Feb 2025 — Present</span>
+                <span class="tlc-badge tlc-badge--current">● CURRENT</span>
+              </div>
+              <h3 class="tlc-role">Assistant Manager</h3>
+              <h4 class="tlc-org">Cybex School of IT Professionals · Faisalabad</h4>
+              <p class="tlc-desc">Leading operations and development teams at a premier IT institution. Overseeing student projects, mentoring junior developers, and coordinating curriculum initiatives across technology programs.</p>
+              <div class="tlc-tags">
+                <span>Leadership</span><span>Management</span><span>Mentorship</span>
+              </div>
+            </div>
+            <div class="tl-card-glow"></div>
+          </div>
+        </div>
+
+        <div class="tl-item js-reveal" style="--delay:.15s">
+          <div class="tl-node">
+            <div class="tl-node-ring"></div>
+            <div class="tl-node-core"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-card-inner">
+              <div class="tlc-meta">
+                <span class="tlc-period">Feb 2024 — Present</span>
+                <span class="tlc-badge tlc-badge--current">● CURRENT</span>
+              </div>
+              <h3 class="tlc-role">Mobile Application Developer</h3>
+              <h4 class="tlc-org">Cybex School of IT Professionals · Faisalabad</h4>
+              <p class="tlc-desc">Architecting and delivering cross-platform mobile applications using Flutter &amp; Dart. Building feature-rich apps with complex state management, Firebase integration, and seamless REST API connectivity.</p>
+              <div class="tlc-tags">
+                <span>Flutter</span><span>Dart</span><span>Firebase</span><span>REST API</span>
+              </div>
+            </div>
+            <div class="tl-card-glow"></div>
+          </div>
+        </div>
+
+        <div class="tl-item js-reveal" style="--delay:.2s">
+          <div class="tl-node">
+            <div class="tl-node-ring"></div>
+            <div class="tl-node-core tl-node-core--past"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-card-inner">
+              <div class="tlc-meta">
+                <span class="tlc-period">Jun 2022 — Jan 2023</span>
+              </div>
+              <h3 class="tlc-role">Odoo Technical Developer</h3>
+              <h4 class="tlc-org">New City Housing Co · Islamabad</h4>
+              <p class="tlc-desc">Implemented and customized Odoo ERP modules for a large-scale real estate enterprise. Developed bespoke technical solutions, custom modules, and automated workflows to streamline operations.</p>
+              <div class="tlc-tags">
+                <span>Odoo</span><span>Python</span><span>ERP</span><span>PostgreSQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item js-reveal" style="--delay:.25s">
+          <div class="tl-node">
+            <div class="tl-node-ring"></div>
+            <div class="tl-node-core tl-node-core--past"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-card-inner">
+              <div class="tlc-meta">
+                <span class="tlc-period">Jan 2022 — Jan 2023</span>
+              </div>
+              <h3 class="tlc-role">Frontend Developer</h3>
+              <h4 class="tlc-org">DataElite</h4>
+              <p class="tlc-desc">Built responsive, performant web interfaces for diverse client projects. Focused on pixel-perfect implementation, cross-browser compatibility, and delivering engaging user experiences at scale.</p>
+              <div class="tlc-tags">
+                <span>HTML/CSS</span><span>JavaScript</span><span>Responsive Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item js-reveal" style="--delay:.3s">
+          <div class="tl-node">
+            <div class="tl-node-ring"></div>
+            <div class="tl-node-core tl-node-core--past"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-card-inner">
+              <div class="tlc-meta">
+                <span class="tlc-period">Feb 2021 — May 2022</span>
+              </div>
+              <h3 class="tlc-role">WordPress Developer</h3>
+              <h4 class="tlc-org">CyberHawks · Faisalabad</h4>
+              <p class="tlc-desc">Developed and maintained WordPress websites for various clients. Handled theme customization, plugin development, performance optimization, and SEO best practices to drive client success online.</p>
+              <div class="tlc-tags">
+                <span>WordPress</span><span>PHP</span><span>WooCommerce</span><span>SEO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║         PROJECTS             ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="projects" class="section section-alt">
+    <div class="section-nebula section-nebula--purple" aria-hidden="true"></div>
+    <div class="container">
+
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="sey-num">04</span>
+          <span class="sey-slash">//</span>
+          <span class="sey-text">PROJECTS</span>
+        </div>
+        <h2 class="section-title">Featured <em class="gradient-text">Work</em></h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- FEATURED card (full-width) -->
+        <article class="proj-card proj-card--featured js-reveal" style="--delay:.05s" data-tilt>
+          <div class="proj-card-bg" style="--proj-hue:#00d4ff">
+            <div class="proj-visual proj-visual--phone">
+              <div class="pv-phone">
+                <div class="pvp-notch"></div>
+                <div class="pvp-screen">
+                  <div class="pvp-ui">
+                    <div class="pvp-topbar"></div>
+                    <div class="pvp-card-row">
+                      <div class="pvp-card-sq" style="--c:#00d4ff33"></div>
+                      <div class="pvp-card-sq" style="--c:#a855f733"></div>
+                    </div>
+                    <div class="pvp-list">
+                      <div class="pvp-litem"></div>
+                      <div class="pvp-litem short"></div>
+                      <div class="pvp-litem"></div>
+                    </div>
+                    <div class="pvp-fab"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Floating elements -->
+              <div class="pv-float pv-float--1">
+                <span>Flutter</span>
+              </div>
+              <div class="pv-float pv-float--2">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#22c55e" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>Live</span>
+              </div>
+            </div>
+            <div class="proj-card-glow"></div>
+          </div>
+          <div class="proj-info">
+            <span class="proj-type">Flutter App</span>
+            <h3 class="proj-title">Taylor App</h3>
+            <p class="proj-desc">A full-featured business mobile application enabling clients to access services, track progress, submit requests, and communicate with support — all from their phones. Built with real-time Firebase sync and clean architecture patterns.</p>
+            <div class="proj-tech-row">
+              <span>Flutter</span><span>Firebase</span><span>REST API</span><span>Dart</span>
+            </div>
+            <a href="#" class="proj-cta magnetic-btn" data-magnetic>
+              <span>View Project</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- CARD 2 -->
+        <article class="proj-card js-reveal" style="--delay:.1s" data-tilt>
+          <div class="proj-card-bg" style="--proj-hue:#f59e0b">
+            <div class="proj-visual proj-visual--erp">
+              <div class="pv-erp">
+                <div class="pve-header">
+                  <div class="pve-logo"></div>
+                  <div class="pve-tabs"><div></div><div></div><div></div></div>
+                </div>
+                <div class="pve-rows">
+                  <div class="pve-row"></div>
+                  <div class="pve-row short"></div>
+                  <div class="pve-row"></div>
+                  <div class="pve-row shorter"></div>
+                  <div class="pve-row"></div>
+                </div>
+                <div class="pve-chart">
+                  <div class="pve-bar" style="height:60%"></div>
+                  <div class="pve-bar" style="height:90%"></div>
+                  <div class="pve-bar" style="height:45%"></div>
+                  <div class="pve-bar" style="height:75%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="proj-card-glow"></div>
+          </div>
+          <div class="proj-info">
+            <span class="proj-type">Odoo ERP</span>
+            <h3 class="proj-title">Real Estate ERP System</h3>
+            <p class="proj-desc">Custom Odoo ERP modules for New City Housing Co — streamlining property management, client relations, billing automation, and financial reporting at enterprise scale.</p>
+            <div class="proj-tech-row">
+              <span>Odoo</span><span>Python</span><span>PostgreSQL</span>
+            </div>
+            <a href="#" class="proj-cta magnetic-btn" data-magnetic>
+              <span>View Project</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- CARD 3 -->
+        <article class="proj-card js-reveal" style="--delay:.15s" data-tilt>
+          <div class="proj-card-bg" style="--proj-hue:#a855f7">
+            <div class="proj-visual proj-visual--web">
+              <div class="pv-browser">
+                <div class="pvb-chrome">
+                  <div class="pvb-dots"><span></span><span></span><span></span></div>
+                  <div class="pvb-url"></div>
+                </div>
+                <div class="pvb-content">
+                  <div class="pvb-nav"></div>
+                  <div class="pvb-hero-mock"></div>
+                  <div class="pvb-cards-row">
+                    <div class="pvb-card-mini"></div>
+                    <div class="pvb-card-mini"></div>
+                    <div class="pvb-card-mini"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="proj-card-glow"></div>
+          </div>
+          <div class="proj-info">
+            <span class="proj-type">WordPress</span>
+            <h3 class="proj-title">Corporate Web Presence</h3>
+            <p class="proj-desc">End-to-end WordPress websites for multiple clients — custom themes, e-commerce integration, SEO optimization, and ongoing maintenance for peak performance.</p>
+            <div class="proj-tech-row">
+              <span>WordPress</span><span>PHP</span><span>WooCommerce</span>
+            </div>
+            <a href="#" class="proj-cta magnetic-btn" data-magnetic>
+              <span>View Project</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- CARD 4 -->
+        <article class="proj-card js-reveal" style="--delay:.2s" data-tilt>
+          <div class="proj-card-bg" style="--proj-hue:#22c55e">
+            <div class="proj-visual proj-visual--mobile">
+              <div class="pv-phone pv-phone--sm">
+                <div class="pvp-notch pvp-notch--sm"></div>
+                <div class="pvp-screen pvp-screen--sm">
+                  <div class="pvp-ui pvp-ui--shop">
+                    <div class="pvps-topbar">
+                      <div class="pvps-cart"></div>
+                    </div>
+                    <div class="pvps-product"></div>
+                    <div class="pvps-title"></div>
+                    <div class="pvps-price"></div>
+                    <div class="pvps-btn"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="proj-card-glow"></div>
+          </div>
+          <div class="proj-info">
+            <span class="proj-type">Flutter App</span>
+            <h3 class="proj-title">E-Commerce Mobile App</h3>
+            <p class="proj-desc">Feature-rich cross-platform shopping application with product catalog, cart management, secure payments, order tracking, and push notifications.</p>
+            <div class="proj-tech-row">
+              <span>Flutter</span><span>Firebase</span><span>Stripe API</span>
+            </div>
+            <a href="#" class="proj-cta magnetic-btn" data-magnetic>
+              <span>View Project</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- card 5 -->
+
+        <article class="proj-card js-reveal" style="--delay:.2s" data-tilt>
+          <div class="proj-card-bg" style="--proj-hue:#22c55e">
+            <div class="proj-visual proj-visual--mobile">
+              <div class="pv-phone pv-phone--sm">
+                <div class="pvp-notch pvp-notch--sm"></div>
+                <div class="pvp-screen pvp-screen--sm">
+                  <div class="pvp-ui pvp-ui--shop">
+                    <div class="pvps-topbar">
+                      <div class="pvps-cart"></div>
+                    </div>
+                    <div class="pvps-product"></div>
+                    <div class="pvps-title"></div>
+                    <div class="pvps-price"></div>
+                    <div class="pvps-btn"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="proj-card-glow"></div>
+          </div>
+          <div class="proj-info">
+            <span class="proj-type">Flutter App</span>
+            <h3 class="proj-title">Ledger Mobile App</h3>
+            <p class="proj-desc">Feature-rich cross-platform ledger application with customer account management, transaction tracking, debit/credit entries, balance calculations, payment history, and secure data management.</p>
+            <div class="proj-tech-row">
+              <span>Flutter</span><span>Firebase</span><span>Stripe API</span>
+            </div>
+            <a href="#" class="proj-cta magnetic-btn" data-magnetic>
+              <span>View Project</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║         EDUCATION            ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="education" class="section">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="sey-num">05</span>
+          <span class="sey-slash">//</span>
+          <span class="sey-text">EDUCATION</span>
+        </div>
+        <h2 class="section-title">Academic <em class="gradient-text">Background</em></h2>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-card js-reveal" style="--delay:.05s">
+          <div class="edu-card-inner">
+            <div class="edu-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="edu-content">
+              <span class="edu-year">2019 — Present</span>
+              <h3 class="edu-degree">B.Sc. Computer Science</h3>
+              <h4 class="edu-inst">Virtual University of Pakistan</h4>
+              <p>Software engineering, data structures, algorithms, database systems, and modern development practices — a rigorous CS foundation driving every technical decision.</p>
+            </div>
+          </div>
+          <div class="edu-card-accent"></div>
+        </div>
+
+        <div class="edu-card js-reveal" style="--delay:.1s">
+          <div class="edu-card-inner">
+            <div class="edu-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <div class="edu-content">
+              <span class="edu-year">2020 — 2021</span>
+              <h3 class="edu-degree">Pre-Engineering (FSc)</h3>
+              <h4 class="edu-inst">Divisional Model College, Faisalabad</h4>
+              <p>Foundation in mathematics, physics, and analytical thinking that underpins the technical problem-solving approach in all software work.</p>
+            </div>
+          </div>
+          <div class="edu-card-accent"></div>
+        </div>
+
+        <div class="edu-card js-reveal" style="--delay:.15s">
+          <div class="edu-card-inner">
+            <div class="edu-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <div class="edu-content">
+              <span class="edu-year">Completed 2020</span>
+              <h3 class="edu-degree">Matriculation</h3>
+              <h4 class="edu-inst">Divisional Model College, Faisalabad</h4>
+              <p>Strong foundation in core sciences and mathematics — building the analytical mindset that powers every engineering decision today.</p>
+            </div>
+          </div>
+          <div class="edu-card-accent"></div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="cert-section js-reveal" style="--delay:.25s">
+        <div class="cert-header">
+          <span class="cert-header-label">// CERTIFICATIONS & AFFILIATIONS</span>
+        </div>
+        <div class="cert-row">
+          <div class="cert-item">
+            <div class="cert-check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>IEEE Young Professionals</strong>
+              <span>Active Member &amp; Social Media Coordinator — Lahore Section</span>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>Flutter Development</strong>
+              <span>Advanced mobile application development with Dart &amp; Flutter</span>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>Flutter Development</strong>
+              <span>Advanced mobile application development with Dart &amp; Flutter</span>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>Flutter Development</strong>
+              <span>Advanced mobile application development with Dart &amp; Flutter</span>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong>Odoo ERP Technical</strong>
+              <span>Enterprise resource planning &amp; custom module development</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║          CONTACT             ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="contact" class="section section-alt">
+    <div class="section-nebula section-nebula--teal" aria-hidden="true"></div>
+    <div class="container">
+
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="sey-num">06</span>
+          <span class="sey-slash">//</span>
+          <span class="sey-text">CONTACT</span>
+        </div>
+        <h2 class="section-title">
+          Let's Build Something<br/><em class="gradient-text">Remarkable Together</em>
+        </h2>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Info column -->
+        <div class="contact-info js-reveal" style="--delay:.05s">
+          <p class="contact-lead">Open for freelance projects, full-time roles, and interesting collaborations. If you have something worth building — let's talk.</p>
+
+          <div class="cinfo-items">
+            <div class="cinfo-item">
+              <div class="cinfo-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <span class="cinfo-label">Email</span>
+                <a href="mailto:ahmadriazbhutta@gmail.com" class="cinfo-value">ahmadriazbhutta@gmail.com</a>
+              </div>
+            </div>
+            <div class="cinfo-item">
+              <div class="cinfo-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77A16 16 0 0 0 15.23 16.09l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <span class="cinfo-label">Phone</span>
+                <a href="tel:+923061056867" class="cinfo-value">+92 306 105 6867</a>
+              </div>
+            </div>
+            <div class="cinfo-item">
+              <div class="cinfo-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <span class="cinfo-label">Location</span>
+                <span class="cinfo-value">Faisalabad, Punjab, Pakistan</span>
+              </div>
+            </div>
+            <div class="cinfo-item">
+              <div class="cinfo-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              <div>
+                <span class="cinfo-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/mohammadahmad-riaz-83b3b5233" target="_blank" rel="noopener noreferrer" class="cinfo-value">Mohammad Ahmad Riaz</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="avail-badge">
+            <div class="avail-pulse">
+              <div class="avail-pulse-ring"></div>
+              <div class="avail-pulse-core"></div>
+            </div>
+            <div>
+              <strong>Currently Available</strong>
+              <p>Open to Flutter, WordPress & Shopify projects, mobile consulting, web development, and full-time opportunities.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form column -->
+        <div class="contact-form-wrap js-reveal" style="--delay:.15s">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="cf-glass">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-name">Your Name</label>
+                  <div class="input-wrap">
+                    <input type="text" id="cf-name" name="name" placeholder="e.g. John Doe" required autocomplete="name" />
+                    <div class="input-border"></div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="cf-email">Email Address</label>
+                  <div class="input-wrap">
+                    <input type="email" id="cf-email" name="email" placeholder="you@example.com" required autocomplete="email" />
+                    <div class="input-border"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cf-subject">Subject</label>
+                <div class="input-wrap">
+                  <input type="text" id="cf-subject" name="subject" placeholder="Project Inquiry" autocomplete="off" />
+                  <div class="input-border"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cf-message">Message</label>
+                <div class="input-wrap">
+                  <textarea id="cf-message" name="message" rows="5" placeholder="Tell me about your project…" required></textarea>
+                  <div class="input-border"></div>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary btn-send magnetic-btn" data-magnetic>
+                <span class="btn-send-text">Send Message</span>
+                <svg class="btn-send-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║           FOOTER             ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <footer id="footer">
+    <div class="footer-top-line" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo">MAR<span class="footer-logo-dot">.</span></a>
+          <p>Flutter Developer &amp; Mobile Application Architect crafting high-performance digital experiences from Faisalabad, Pakistan.</p>
+          <div class="footer-socials">
+            <a href="mailto:ahmadriazbhutta@gmail.com" class="footer-social" aria-label="Email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/mohammadahmad-riaz-83b3b5233" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="tel:+923061056867" class="footer-social" aria-label="Phone">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77A16 16 0 0 0 15.23 16.09l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-nav-col">
+          <span class="footer-nav-head">Navigation</span>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <span class="footer-nav-head">Expertise</span>
+          <ul>
+            <li><a href="#skills">Flutter Development</a></li>
+            <li><a href="#skills">Mobile Applications</a></li>
+            <li><a href="#skills">WordPress Sites</a></li>
+            <li><a href="#skills">Odoo ERP</a></li>
+            <li><a href="#skills">Frontend Development</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 Mohammad Ahmad Riaz · Built with precision &amp; obsession.</p>
+        <a href="#hero" class="footer-back">
+          Back to Top
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
